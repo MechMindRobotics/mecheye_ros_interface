@@ -89,8 +89,7 @@ MechMindCamera::MechMindCamera()
     pub_camera_info = nh.advertise<sensor_msgs::CameraInfo>("/mechmind/camera_info", 1);
 
     if (!findAndConnect(camera))
-        throw mmind::eye::ErrorStatus{mmind::eye::ErrorStatus::MMIND_STATUS_INVALID_DEVICE,
-                                      "Camera not found."};
+        throw mmind::eye::ErrorStatus{mmind::eye::MMIND_STATUS_INVALID_DEVICE, "Camera not found."};
 
     // Uncomment the following lines and comment the above if function to connect to a specific
     // camera by its IP address. The IP address is set in the "start_camera.launch" file as the

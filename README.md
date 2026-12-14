@@ -115,7 +115,7 @@ The following topics are provided:
 
 ### Acquire Data
 
-#### [capture_color_image](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/CaptureColorMap.srv)
+#### [capture_color_image](srv/CaptureColorImage.srv)
 
 Invoke this service to acquire the 2D image.
 
@@ -125,7 +125,7 @@ Example:
 rosservice call /capture_color_image
 ```
 
-#### [capture_depth_map](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/CaptureDepthMap.srv)
+#### [capture_depth_map](srv/CaptureDepthMap.srv)
 
 Invoke this service to acquire the depth map.
 
@@ -135,7 +135,7 @@ Example:
 rosservice call /capture_depth_map
 ```
 
-#### [capture_point_cloud](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/CapturePointCloud.srv)
+#### [capture_point_cloud](srv/CapturePointCloud.srv)
 
 Invoke this service to acquire the untextured point cloud.
 
@@ -145,7 +145,7 @@ Example:
 rosservice call /capture_point_cloud
 ```
 
-#### [capture_textured_point_cloud](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/CaptureColorPointCloud.srv)
+#### [capture_textured_point_cloud](srv/CaptureTexturedPointCloud.srv)
 
 Invoke this service to acquire the textured point cloud.
 
@@ -155,7 +155,7 @@ Example:
 rosservice call /capture_textured_point_cloud
 ```
 
-#### [capture_stereo_color_images](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/CaptureStereoColorMap.srv)
+#### [capture_stereo_color_images](srv/CaptureStereoColorImages.srv)
 
 Invoke this service to acquire the stereo 2D images.
 
@@ -169,7 +169,7 @@ rosservice call /capture_stereo_color_images
 
 ### Manage Parameter Groups
 
-#### [get_all_user_sets](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/GetAllUserSets.srv)
+#### [get_all_user_sets](srv/GetAllUserSets.srv)
 
 Invoke this service to obtain the names of all available parameter groups.
 
@@ -179,7 +179,7 @@ Example:
   rosservice call /get_all_user_sets
   ```
 
-#### [get_current_user_set](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/GetCurrentUserSet.srv)
+#### [get_current_user_set](srv/GetCurrentUserSet.srv)
 
 Invoke this service to obtain the name of the currently selected parameter group.
 
@@ -189,7 +189,7 @@ Example:
   rosservice call /get_current_user_set
   ```
 
-#### [set_current_user_set](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/SetCurrentUserSet.srv)
+#### [set_current_user_set](srv/SetCurrentUserSet.srv)
 
 Invoke this service to select the parameter group to be used.
 
@@ -205,7 +205,7 @@ Example: Select the "123" parameter group.
 
 >Note: Parameter group names that consist of numbers only must be surrounded by single quotation marks.
 
-#### [add_user_set](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/AddUserSet.srv)
+#### [add_user_set](srv/AddUserSet.srv)
 
 Invoke this service to add a parameter group. The newly added parameter group is automatically selected as the current parameter group.
 
@@ -221,7 +221,7 @@ rosservice call /add_user_set "{value: '123'}"
 
 >Note: Parameter group names that consist of numbers only must be surrounded by single quotation marks.
 
-#### [delete_user_set](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/DeleteUserSet.srv)
+#### [delete_user_set](srv/DeleteUserSet.srv)
 
 Invoke this service to delete the specified parameter group.
 
@@ -239,7 +239,7 @@ Example: Delete the parameter group named "123".
 
 ### Obtain Camera Information
 
-#### [device_info](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/DeviceInfo.srv)
+#### [device_info](srv/DeviceInfo.srv)
 
 Invoke this service to print the following information of the currently connected camera:
 
@@ -272,7 +272,7 @@ The following data types of camera parameters are distinguished:
 * _Range
 * _FloatArray
 
-#### [get_int_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/GetIntParameter.srv)
+#### [get_int_parameter](srv/GetIntParameter.srv)
 
 Invoke this service to obtain the value of the specified _Int-type camera parameter.
 
@@ -286,7 +286,7 @@ Example: Obtain the value of the `Scan2DExpectedGrayValue` parameter.
   rosservice call /get_int_parameter "{name: Scan2DExpectedGrayValue}"
   ```
 
-### [set_int_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/SetIntParameter.srv)
+### [set_int_parameter](srv/SetIntParameter.srv)
 
 Invoke this service to set the value of the specified _Int-type camera parameter.
 
@@ -301,7 +301,7 @@ Example: Set the value of the `Scan2DExpectedGrayValue` parameter to 101.
   rosservice call /set_int_parameter "{name: Scan2DExpectedGrayValue, value: 101}"
   ```
 
-### [get_float_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/GetFloatParameter.srv)
+### [get_float_parameter](srv/GetFloatParameter.srv)
 
 Invoke this service to obtain the value of the specified _Float-type camera parameter.
 
@@ -315,7 +315,7 @@ Example: Obtain the value of the `Scan2DExposureTime` parameter.
   rosservice call /get_float_parameter "{name: Scan2DExposureTime}"
   ```
 
-### [set_float_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/SetFloatParameter.srv)
+### [set_float_parameter](srv/SetFloatParameter.srv)
 
 Invoke this service to set the value of the specified _Float-type camera parameter.
 
@@ -330,7 +330,7 @@ Example: Set the value of the `Scan2DExposureTime` parameter to 40.1.
   rosservice call /set_float_parameter "{name: Scan2DExposureTime, value: 40.1}"
   ```
 
-### [get_bool_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/GetBoolParameter.srv)
+### [get_bool_parameter](srv/GetBoolParameter.srv)
 
 Invoke this service to obtain the value of the specified _Bool-type camera parameter.
 
@@ -344,7 +344,7 @@ Example: Obtain the value of the `Scan2DToneMappingEnable` parameter.
   rosservice call /get_bool_parameter "{name: Scan2DToneMappingEnable}"
   ```
 
-### [set_bool_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/SetBoolParameter.srv)
+### [set_bool_parameter](srv/SetBoolParameter.srv)
 
 Invoke this service to set the value of the specified _Bool-type camera parameter.
 
@@ -359,7 +359,7 @@ Example: Set the value of the `Scan2DToneMappingEnable` parameter to `True`.
   rosservice call /set_bool_parameter "{name: Scan2DToneMappingEnable, value: True}"
   ```
 
-### [get_enum_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/GetEnumParameter.srv)
+### [get_enum_parameter](srv/GetEnumParameter.srv)
 
 Invoke this service to obtain the value of the specified _Enum-type camera parameter.
 
@@ -373,7 +373,7 @@ Example: Obtain the value of the `Scan2DExposureMode` parameter.
   rosservice call /get_enum_parameter "{name: Scan2DExposureMode}"
   ```
 
-### [set_enum_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/SetEnumParameter.srv)
+### [set_enum_parameter](srv/SetEnumParameter.srv)
 
 Invoke this service to set the value of the specified _Enum-type camera parameter.
 
@@ -388,7 +388,7 @@ Example: Set the value of the `Scan2DExposureMode` parameter to `Timed`.
   rosservice call /set_enum_parameter "{name: Scan2DExposureMode, value: Timed}"
   ```
 
-### [get_roi_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/GetROIParameter.srv)
+### [get_roi_parameter](srv/GetROIParameter.srv)
 
 Invoke this service to obtain the value of the specified _Roi-type camera parameter.
 
@@ -402,7 +402,7 @@ Example: Obtain the value of the `Scan2DROI` parameter.
   rosservice call /get_roi_parameter "{name: Scan2DROI}"
   ```
 
-### [set_roi_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/SetROIParameter.srv)
+### [set_roi_parameter](srv/SetROIParameter.srv)
 
 Invoke this service to set the value of the specified _Roi-type camera parameter.
 
@@ -420,7 +420,7 @@ Example: Set the value of the `Scan2DROI` parameter to [20, 20, 600, 800] (which
   rosservice call /set_roi_parameter "{name: Scan2DROI, x: 20, y: 20, width: 600, height: 800}"
   ```
 
-### [get_range_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/GetRangeParameter.srv)
+### [get_range_parameter](srv/GetRangeParameter.srv)
 
 Invoke this service to obtain the value of the specified _Range-type camera parameter.
 
@@ -434,7 +434,7 @@ Example: Obtain the value of the `DepthRange` parameter.
   rosservice call /get_range_parameter "{name: DepthRange}"
   ```
 
-### [set_range_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/SetRangeParameter.srv)
+### [set_range_parameter](srv/SetRangeParameter.srv)
 
 Invoke this service to set the value of the specified _Range-type camera parameter.
 
@@ -450,7 +450,7 @@ Example: Set the value of the `DepthRange` parameter to 200–1000.
   rosservice call /set_range_parameter "{name: DepthRange, lower: 200, upper: 1000}"
   ```
 
-### [get_float_array_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/GetFloatArrayParameter.srv)
+### [get_float_array_parameter](srv/GetFloatArrayParameter.srv)
 
 Invoke this service to obtain the value of the specified _FloatArray-type camera parameter.
 
@@ -464,7 +464,7 @@ Example: Obtain the value of the `Scan2DHDRExposureSequence` parameter.
   rosservice call /get_float_array_parameter "{name: Scan2DHDRExposureSequence}"
   ```
 
-### [set_float_array_parameter](https://github.com/MechMindRobotics/mecheye_ros_interface/blob/master/srv/SetFloatArrayParameter.srv)
+### [set_float_array_parameter](srv/SetFloatArrayParameter.srv)
 
 Invoke this service to set the value of the specified _FloatArray-type camera parameter.
 
